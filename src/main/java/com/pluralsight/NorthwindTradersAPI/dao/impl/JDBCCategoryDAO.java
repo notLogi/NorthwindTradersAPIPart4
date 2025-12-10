@@ -1,0 +1,59 @@
+package com.pluralsight.NorthwindTradersAPI.dao.impl;
+
+import com.pluralsight.NorthwindTradersAPI.dao.interfaces.ICategoryDAO;
+import com.pluralsight.NorthwindTradersAPI.model.Category;
+import com.pluralsight.NorthwindTradersAPI.model.Product;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import javax.sql.DataSource;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
+
+@Component
+public class JDBCCategoryDAO implements ICategoryDAO {
+    private DataSource dataSource;
+
+    @Autowired
+    public JDBCCategoryDAO(DataSource dataSource){
+        this.dataSource = dataSource;
+    }
+
+    public List<Category> getAll(){
+        List<Category> categoryList = new ArrayList<>();
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM categories");
+            ResultSet resultSet = preparedStatement.executeQuery()){
+            if(resultSet.next()){
+                do{
+                    int categoryID = resultSet.getInt("CategoryID");
+                    String categoryName = resultSet.getString("CategoryName");
+                    categoryList.add(new Category(categoryID, categoryName));
+                }
+                while(resultSet.next());
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return categoryList;
+    }
+
+    public Category getById(int id){
+        try(Connection connection = dataSource.getConnection();
+             PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM categories WHERE CategoryID = ?")){
+            preparedStatement.setInt(1, id);
+            try(ResultSet resultSet = preparedStatement.executeQuery()){
+                int categoryId = resultSet.getInt("CategoryID");
+                String categoryName = resultSet.getString("CategoryName");
+                return new Category(categoryId, categoryName);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+}

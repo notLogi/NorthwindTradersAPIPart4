@@ -1,6 +1,8 @@
 package com.pluralsight.NorthwindTradersAPI.controllers;
 
+import com.pluralsight.NorthwindTradersAPI.dao.interfaces.ICategoryDAO;
 import com.pluralsight.NorthwindTradersAPI.model.Category;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -11,27 +13,20 @@ import java.util.List;
 
 @RestController
 public class CategoriesController {
-    private List<Category> categoryList;
+   private final ICategoryDAO categoryDAO;
 
-    public CategoriesController(){
-        categoryList = new ArrayList<>();
-        categoryList.add(new Category(1, "Dried Goods"));
-        categoryList.add(new Category(2, "Vegetables"));
-        categoryList.add(new Category(3, "Fruits"));
+    @Autowired
+    public CategoriesController(ICategoryDAO categoryDAO){
+        this.categoryDAO = categoryDAO;
     }
 
     @RequestMapping(path = "/category", method = RequestMethod.GET)
     public List<Category> getCategoryList(){
-        return categoryList;
+       return categoryDAO.getAll();
     }
 
     @RequestMapping(path = "/category/{categoryId}", method = RequestMethod.GET)
     public Category getCategoryByID(@PathVariable int categoryId){
-        for(Category c : categoryList){
-            if(categoryId == c.getCategoryId()){
-                return c;
-            }
-        }
-        return null;
+        return categoryDAO.getById(categoryId);
     }
 }
