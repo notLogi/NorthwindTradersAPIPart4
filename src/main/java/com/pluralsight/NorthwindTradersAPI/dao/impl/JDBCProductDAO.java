@@ -72,7 +72,7 @@ public class JDBCProductDAO implements IProductDAO {
             try(ResultSet resultSet = preparedStatement.getGeneratedKeys()){
                 if(resultSet.next()){
                     int generatedId = resultSet.getInt(1);
-                    product.setCategoryId(generatedId);
+                    product.setProductId(generatedId);
                 }
                 else{
                     throw new SQLException("Creating product failed, no ID obtained.");

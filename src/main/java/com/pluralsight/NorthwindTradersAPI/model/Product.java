@@ -3,7 +3,7 @@ package com.pluralsight.NorthwindTradersAPI.model;
 public class Product {
     private Integer productId;
     private String productName;
-    private int categoryId;
+    private Integer categoryId;
     private double unitPrice;
 
     public Product(){}
@@ -31,11 +31,11 @@ public class Product {
         this.productName = productName;
     }
 
-    public int getCategoryId() {
+    public Integer getCategoryId() {
         return categoryId;
     }
 
-    public void setCategoryId(int categoryId) {
+    public void setCategoryId(Integer categoryId) {
         this.categoryId = categoryId;
     }
 
