@@ -16,9 +16,9 @@ public class DatabaseConfiguration {
         return basicDataSource;
     }
 
-    public DatabaseConfiguration(@Value("${datasource.url") String url,
-                                 @Value("${datasource.username") String username,
-                                 @Value("${datasource.password") String password){
+    public DatabaseConfiguration(@Value("${datasource.url}") String url,
+                                 @Value("${datasource.username}") String username,
+                                 @Value("${datasource.password}") String password){
         basicDataSource = new BasicDataSource();
         basicDataSource.setUrl(url);
         basicDataSource.setUsername(username);

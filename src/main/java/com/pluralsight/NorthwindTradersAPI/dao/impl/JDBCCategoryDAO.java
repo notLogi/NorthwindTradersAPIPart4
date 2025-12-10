@@ -22,6 +22,7 @@ public class JDBCCategoryDAO implements ICategoryDAO {
         this.dataSource = dataSource;
     }
 
+    @Override
     public List<Category> getAll(){
         List<Category> categoryList = new ArrayList<>();
         try(Connection connection = dataSource.getConnection();
@@ -42,6 +43,7 @@ public class JDBCCategoryDAO implements ICategoryDAO {
         return categoryList;
     }
 
+    @Override
     public Category getById(int id){
         try(Connection connection = dataSource.getConnection();
              PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM categories WHERE CategoryID = ?")){
