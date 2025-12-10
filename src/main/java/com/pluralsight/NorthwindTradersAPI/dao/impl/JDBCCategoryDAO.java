@@ -49,9 +49,11 @@ public class JDBCCategoryDAO implements ICategoryDAO {
              PreparedStatement preparedStatement = connection.prepareStatement("SELECT * FROM categories WHERE CategoryID = ?")){
             preparedStatement.setInt(1, id);
             try(ResultSet resultSet = preparedStatement.executeQuery()){
-                int categoryId = resultSet.getInt("CategoryID");
-                String categoryName = resultSet.getString("CategoryName");
-                return new Category(categoryId, categoryName);
+                if(resultSet.next()) {
+                    int categoryId = resultSet.getInt("CategoryID");
+                    String categoryName = resultSet.getString("CategoryName");
+                    return new Category(categoryId, categoryName);
+                }
             }
         } catch (Exception e) {
             e.printStackTrace();
