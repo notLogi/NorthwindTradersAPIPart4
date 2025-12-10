@@ -7,9 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,5 +57,27 @@ public class JDBCCategoryDAO implements ICategoryDAO {
             e.printStackTrace();
         }
         return null;
+    }
+
+    @Override
+    public Category insert(Category category){
+        try(Connection connection = dataSource.getConnection();
+        PreparedStatement preparedStatement = connection.prepareStatement("INSERT INTO categories (CategoryName) VALUES (?)", Statement.RETURN_GENERATED_KEYS)){
+            preparedStatement.setString(1, category.getCategoryName());
+            int rows = preparedStatement.executeUpdate();
+            if(rows == 0) throw new SQLException("Creating a category failed, no rows affected.");
+            try(ResultSet resultSet = preparedStatement.getGeneratedKeys()){
+                if(resultSet.next()){
+                    int generatedId = resultSet.getInt(1);
+                    category.setCategoryId(generatedId);
+                }
+                else{
+                    throw new SQLException("Creating category failed, no ID obtained.");
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return category;
     }
 }

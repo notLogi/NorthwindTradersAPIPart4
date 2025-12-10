@@ -8,4 +8,6 @@ public interface IProductDAO {
     List<Product> getAll();
 
     Product getById(int productId);
+
+    Product insert(Product product);
 }

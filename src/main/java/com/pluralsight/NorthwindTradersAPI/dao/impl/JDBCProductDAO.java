@@ -6,10 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,5 +58,29 @@ public class JDBCProductDAO implements IProductDAO {
         }
 
         return null;
+    }
+
+    @Override
+    public Product insert(Product product){
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement("INSERT INTO products (ProductName, CategoryID, UnitPrice) VALUES (?, ?, ?)", Statement.RETURN_GENERATED_KEYS)){
+            preparedStatement.setString(1, product.getProductName());
+            preparedStatement.setInt(2, product.getCategoryId());
+            preparedStatement.setDouble(3, product.getUnitPrice());
+            int rows = preparedStatement.executeUpdate();
+            if(rows == 0) throw new SQLException("Creating a product failed, no rows affected.");
+            try(ResultSet resultSet = preparedStatement.getGeneratedKeys()){
+                if(resultSet.next()){
+                    int generatedId = resultSet.getInt(1);
+                    product.setCategoryId(generatedId);
+                }
+                else{
+                    throw new SQLException("Creating product failed, no ID obtained.");
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return product;
     }
 }
