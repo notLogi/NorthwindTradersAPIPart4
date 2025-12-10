@@ -33,4 +33,9 @@ public class ProductsController {
     public Product addProduct(@RequestBody Product product) {
         return productDAO.insert(product);
     }
+
+    @RequestMapping(path = "/product/{productId}", method = RequestMethod.PUT)
+    public void updateProduct(@RequestBody Product product, @PathVariable Integer productId){
+        productDAO.update(product, productId);
+    }
 }

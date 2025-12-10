@@ -63,7 +63,7 @@ public class JDBCProductDAO implements IProductDAO {
     @Override
     public Product insert(Product product){
         try(Connection connection = dataSource.getConnection();
-            PreparedStatement preparedStatement = connection.prepareStatement("INSERT INTO products (ProductName, CategoryID, UnitPrice) VALUES (?, ?, ?)", Statement.RETURN_GENERATED_KEYS)){
+           PreparedStatement preparedStatement = connection.prepareStatement("INSERT INTO products (ProductName, CategoryID, UnitPrice) VALUES (?, ?, ?)", Statement.RETURN_GENERATED_KEYS)){
             preparedStatement.setString(1, product.getProductName());
             preparedStatement.setInt(2, product.getCategoryId());
             preparedStatement.setDouble(3, product.getUnitPrice());
@@ -82,5 +82,19 @@ public class JDBCProductDAO implements IProductDAO {
             e.printStackTrace();
         }
         return product;
+    }
+
+    @Override
+    public void update(Product product, int id){
+        try(Connection connection = dataSource.getConnection();
+          PreparedStatement preparedStatement = connection.prepareStatement("UPDATE products SET ProductName = ?, CategoryID = ?, UnitPrice = ? WHERE ProductID = ?")){
+            preparedStatement.setString(1, product.getProductName());
+            preparedStatement.setInt(2, product.getCategoryId());
+            preparedStatement.setDouble(3, product.getUnitPrice());
+            preparedStatement.setInt(4, id);
+            preparedStatement.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

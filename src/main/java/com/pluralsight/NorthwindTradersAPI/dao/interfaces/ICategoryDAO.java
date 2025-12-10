@@ -13,4 +13,6 @@ public interface ICategoryDAO {
 
     Category insert(Category category);
 
+    void update(Category category, int id);
+
 }
